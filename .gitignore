@@ -1,0 +1,33 @@
+# Credenciais e configuração local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+.claude/settings.local.json
+
+# Dados de empresas e pessoas
+dados/
+privado/
+*.csv
+*.tsv
+*.xls
+*.xlsx
+*.xlsm
+*.ofx
+*.qif
+*.pdf
+*.xml
+*.db
+*.sqlite
+
+# Sistema e temporários
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+__pycache__/
+node_modules/
