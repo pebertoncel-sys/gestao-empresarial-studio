@@ -1,0 +1,7 @@
+{
+  "name": "apoio-gestao",
+  "version": "0.1.0",
+  "description": "Apoio educativo à gestão de pequenos negócios: finanças, marketing, estratégia e RH. Não substitui profissionais habilitados.",
+  "author": { "name": "pebertoncel-sys" },
+  "license": "MIT"
+}
