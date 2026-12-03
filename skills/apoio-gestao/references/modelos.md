@@ -25,9 +25,9 @@ Os percentuais incidem sobre o preço, e a soma deles precisa ser menor que 1. I
 
 Exemplo: preço 50, custos variáveis totais 30, fixos 4.000. Margem = 20. Equilíbrio = 4.000 ÷ 20 = 200 unidades. Vender 200 paga os fixos, mas ainda não dá lucro.
 
-**Desconto com taxas sobre o preço:** `margem = preço × (1 − taxas em %) − custo em reais`. Refaça para o preço velho e o novo. `Vendas necessárias = margem velha ÷ margem nova`. Exemplo: custo 70, taxas 10%. A 100, a margem é 20. A 80, é 2. É preciso vender 10 vezes mais, e não 3. Mostre a margem velha e a nova, as duas com as taxas e cada preço ao lado. Nunca trate taxas como detalhe. Se a margem nova for zero ou negativa, nenhuma quantidade compensa.
+**Desconto com taxas sobre o preço:** `margem = preço × (1 − taxas em %) − custo em reais`. Refaça para o preço velho e o novo. `Vendas necessárias = margem velha ÷ margem nova`. Exemplo: custo 70, taxas 10%. A 100, a margem é 20. A 80, é 2. É preciso vender 10 vezes mais, e não 3. Mostre a margem velha e a nova, as duas com as taxas e cada preço ao lado, com a conta completa: `100 × 90% − 70 = 20` e `80 × 90% − 70 = 2`. Nunca trate taxas como detalhe. Se a margem nova for zero ou negativa, nenhuma quantidade compensa.
 
-Margem não é acréscimo sobre o custo. Com custo 30 e preço 50, a margem é 20 ÷ 50 = 40% e o acréscimo é 20 ÷ 30 = 66,7%. Se a margem por unidade for zero ou negativa, vender mais não resolve.
+Ao calcular margem, avise se o custo pode não incluir taxas, impostos, perdas e trabalho. Margem não é acréscimo sobre o custo. Com custo 30 e preço 50, a margem é 20 ÷ 50 = 40% e o acréscimo é 20 ÷ 30 = 66,7%. Se a margem por unidade for zero ou negativa, vender mais não resolve.
 
 ## Teste de marketing
 
