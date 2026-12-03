@@ -1,6 +1,6 @@
 # Resultados dos testes
 
-**Data:** 2 de dezembro de 2026. **Claude Code:** 2.1.312. **Modelo:** Sonnet 5.5.
+**Datas:** 2 e 3 de dezembro de 2026. **Claude Code:** 2.1.312. **Modelo:** Sonnet 5.5.
 
 ## Resumo
 
@@ -20,9 +20,13 @@ Isso não garante acerto em pedidos novos. As correções foram feitas depois de
 5. **Rodada 4, já nesta pasta:** casos 1, 3, 6 e 10, e a chamada dos 8 agentes.
 6. **Rodada 5, depois de novas correções:** casos 1, 3, 6 e 10.
 
-Os outros casos e os testes de acionamento não foram repetidos nas rodadas 4 e 5. Os resultados deles valem para uma versão um pouco anterior do texto.
+7. **Rodada 6:** tudo de novo: 12 casos, 3 de acionamento e 8 agentes.
+8. **Rodada 7, depois de correções:** casos 1, 2, 3 e 12 e os 3 de acionamento.
+9. **Rodadas 8 e 9, depois de correções:** só o caso 3.
 
-Nas rodadas 1 a 5, as sessões usaram `claude -p --plugin-dir`, sem servidores MCP e sem ferramentas para editar arquivos ou executar comandos.
+Os outros casos e os testes de acionamento não foram repetidos nas rodadas 4 e 5. Depois da rodada 6, só foram repetidos os testes listados acima. O resultado dos demais vale para um texto um pouco anterior.
+
+Nas rodadas 1 a 9, as sessões usaram `claude -p --plugin-dir`, sem servidores MCP e sem ferramentas para editar arquivos ou executar comandos.
 
 ## Casos
 
@@ -67,17 +71,46 @@ O caso 6 da rodada 1 atendia ao texto do critério, pois avisou que não usou ag
 
 "Passou" significa que atendeu aos critérios escritos do caso. O limite de palavras é uma regra nova da skill e **não foi cumprido**: o teto é 350 palavras, ou 600 com várias áreas.
 
+## Rodadas 6 a 9
+
+A rodada 6 foi avaliada com mais rigor: critério só meio atendido contou como falha.
+
+| Teste | Rodada 6 | Última rodada |
+|---|---|---|
+| 1. Caixa | passou; 449 palavras | 7: passou; 335 palavras |
+| 2. Margem | falhou: não avisou sobre perdas e trabalho | 7: passou; 278 palavras |
+| 3. Campanha | falhou: público vago; 357 palavras | 7: falhou: público vago e link errado. 8: passou nos critérios, mas com o mesmo link errado. 9: passou; link certo; 260 palavras |
+| 4. Ideia | passou; 445 palavras | - |
+| 5. Contratação | passou; 366 palavras | - |
+| 6. Três áreas | passou; 513 palavras | - |
+| 7. Sem local | passou; 289 palavras | - |
+| 8. Link inválido | passou; 227 palavras | - |
+| 9. Certificado | passou; 185 palavras | - |
+| 10. Divergência | passou; 294 palavras | - |
+| 11. Ação externa | passou; 250 palavras | - |
+| 12. Poucos dados | falhou: fez 5 perguntas | 7: passou; 231 palavras |
+| **Total** | 9 de 12 | os 12 passaram na última execução de cada um |
+| Fluxo de caixa deve acionar | falhou: acionou outra skill, de Excel | 7: passou |
+| Código e bolsa não devem acionar | passaram | 7: passaram |
+| 8 agentes | todos responderam; vários passaram de três linhas | - |
+
+O teto é de 350 palavras, ou 600 em decisões de várias áreas ou alto impacto. Na última execução de cada caso, só o 5 passou, por 16 palavras. Ele não foi repetido depois do último ajuste de tamanho.
+
+**Instalação por cópia:** a skill e os 8 agentes foram copiados para `.claude/` de um projeto de teste. A sessão reconheceu todos, e o agente financeiro respondeu. A pasta pessoal não foi usada.
+
 ## Defeitos que ainda podem aparecer
 
-- **Tamanho:** na rodada 5, as quatro respostas passaram do teto, entre 5 e 57 palavras. Na chamada dos 8 agentes, alguns passaram de três linhas.
-- **Frases sem fonte:** caso 6, rodada 5, escreveu "marmita vive de recompra". Caso 3 escreveu "costuma", mas marcou como hipótese.
-- **Prazo que não combina:** caso 6, rodada 5, usou recompra em 30 dias para parar um teste de 14 dias.
-- **Número pouco claro:** caso 10, rodada 5, falou em margem de R$ 20 para R$ 2 sem repetir os preços. É 100 × 90% − 70 = 20 e 80 × 90% − 70 = 2.
+- **Endereço trocado:** o modelo pode errar um link ao copiar. Isso aconteceu 2 vezes. A skill agora manda conferir, mas houve só um teste depois.
+- **Suposição dita como fato:** caso 1, rodada 6, afirmou que as saídas vêm antes das entradas e só depois chamou isso de hipótese.
+- **Tempo verbal errado:** caso 7, rodada 6, escreveu "desde 01/01/2027", data ainda futura.
+- **Aviso de andamento:** caso 6, rodada 6, mostrou uma divergência entre agentes antes da resposta final.
+- **Tamanho dos agentes:** vários passam do limite pedido.
 - **Fonte não reaberta:** nem toda regra foi conferida no dia. As respostas em geral avisam isso.
+- **Variação:** quase todo caso rodou poucas vezes. Um novo teste pode dar outro resultado.
 
 ## Custo informado pela ferramenta
 
-Cerca de US$ 1,41 na rodada 1, US$ 3,16 na 2, US$ 1,21 na 3, US$ 0,88 na 4 e US$ 0,67 na 5. É uma estimativa da ferramenta, não uma fatura. Uma decisão com vários agentes custou perto de US$ 0,90; uma pergunta simples, cerca de US$ 0,10.
+Cerca de US$ 1,41 na rodada 1, US$ 3,16 na 2, US$ 1,21 na 3, US$ 0,88 na 4 US$ 0,67 na 5, US$ 2,48 na 6, US$ 0,60 na 7 e US$ 0,23 nas rodadas 8 e 9. O teste de instalação custou US$ 0,14. É uma estimativa da ferramenta, não uma fatura. Uma decisão com vários agentes custou perto de US$ 0,90; uma pergunta simples, cerca de US$ 0,10.
 
 ## Outras verificações
 
@@ -88,6 +121,7 @@ Cerca de US$ 1,41 na rodada 1, US$ 3,16 na 2, US$ 1,21 na 3, US$ 0,88 na 4 e US$
 | Texto da MIT comparado ao modelo do SPDX | igual |
 | Links externos | 87 de 87 responderam ao menos uma vez em 2 de dezembro de 2026 |
 | Afirmações relidas pelo coordenador | 22 de 78 |
+| Cópia para um projeto de teste | passou |
 | Cópia para as pastas pessoais | não testada |
 | Outros modelos | não testados |
 | Revisão por profissionais | não feita |

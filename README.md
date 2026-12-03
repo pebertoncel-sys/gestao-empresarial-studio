@@ -4,7 +4,7 @@ Este projeto contém a skill open source `apoio-gestao`, para o Claude Code. Aju
 
 **Versão 0.1.0. Status: inicial.** Não passou por revisão de contador, advogado ou profissional de RH. Não tem vínculo com as instituições citadas e não garante resultado.
 
-Os 12 casos de teste atenderam aos critérios na última execução de cada um. Ainda há defeitos conhecidos, como respostas um pouco longas. Veja os [resultados](tests/resultados.md).
+Os 12 casos de teste atenderam aos critérios na última execução de cada um. Ainda há defeitos conhecidos, como links copiados com erro. Veja os [resultados](tests/resultados.md).
 
 ## O que ela cobre
 
