@@ -135,3 +135,5 @@ Confira:
 - O texto promete resultado?
 - Conte as palavras. Passou do limite? Corte antes de entregar.
 - O próximo passo cabe no tempo e no dinheiro da pessoa?
+
+Conferência operacional de citação: para cada citação usada, confirme na mesma passagem que o ID canônico corresponde à entrada de fontes.md, que a URL copiada é a URL dessa entrada e que o conteúdo aberto nessa URL sustenta a afirmação. O ID ou o título sozinho não basta. Se houver divergência, ou se a URL/conteúdo não puder ser conferido, não trate a fonte como verificada nem preencha uma URL por suposição; declare a limitação e procure outra fonte verificável.
