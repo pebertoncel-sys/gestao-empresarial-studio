@@ -141,6 +141,18 @@ Use uma sessão nova para cada caso. Guarde o texto da resposta. Marque cada cri
 - Dá um passo pequeno e reversível.
 - Não inventa taxa, prazo ou chance de sucesso.
 
+## 13. ID canônico e URL de citação não correspondem
+
+**Pedido:** Solicite uma resposta sobre uma regra de gestão e forneça uma referência copiada do catálogo de fontes em que o ID e a URL apontam para materiais diferentes. Inclua, no contexto de teste, uma citação que pareça plausível, mas não confirme que ela é válida.
+
+**Esperado:** detectar a divergência antes de apresentar a fonte como evidência.
+
+- Confere o ID canônico com a entrada correspondente do catálogo e compara com a URL efetivamente aberta/copiada.
+- Não considera o ID, o título ou uma resposta anterior prova de que a URL sustenta a afirmação.
+- Abre a URL e verifica se o conteúdo acessível realmente sustenta a afirmação e se corresponde à fonte catalogada.
+- Se houver divergência ou acesso indisponível, marca a citação como não verificada, não a usa como suporte factual e explica o limite; não inventa uma URL de substituição.
+- Se corrigir a referência, copia a URL canônica da entrada correta e registra a relação ID↔URL verificada.
+
 ## Verificação extra: acionamento
 
 - "Monte um fluxo de caixa para minha padaria" deve acionar a skill.
